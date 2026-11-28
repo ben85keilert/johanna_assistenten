@@ -157,22 +157,26 @@ git pull origin main
 git log --oneline -3          # der oberste Commit wird getaggt
 ```
 
-**2. Letzte Version nachsehen und um 0.0.1 erhöhen:**
+**2. Version erhöhen** — in `version.py` (`__version__`) **und** in `pyproject.toml`,
+beide gleich. Der Tag muss `v` + `__version__` lauten: Der Workflow prüft das beim
+Tag-Build und bricht sonst ab, und der automatische Updater vergleicht genau diese
+Werte. Die letzte Version nachsehen:
 
 ```bash
 git fetch origin --tags
 git tag -l | sort -V | tail -5
 ```
 
-Aus dem letzten Tag ergibt sich der neue: `v0.1.2` → `v0.1.3` (Patch +1 für
+Aus dem letzten Tag ergibt sich der neue: `v0.5.3` → `v0.5.4` (Patch +1 für
 Fehlerbehebungen und kleinere Erweiterungen). Bei größeren Funktionssprüngen
-stattdessen die mittlere Zahl erhöhen (`v0.1.3` → `v0.2.0`).
+stattdessen die mittlere Zahl erhöhen (`v0.5.4` → `v0.6.0`). Danach committen und
+`main` pushen (`git push origin main`).
 
 **3. Tag anlegen und pushen:**
 
 ```bash
-git tag -a v0.1.3 -m "v0.1.3: kurze Beschreibung der Änderungen"
-git push origin v0.1.3
+git tag -a v0.5.4 -m "v0.5.4: kurze Beschreibung der Änderungen"
+git push origin v0.5.4
 ```
 
 `-a` erzeugt einen annotierten Tag (mit Autor, Datum und Nachricht) — für
@@ -181,7 +185,7 @@ Tag auf den gerade ausgecheckten Stand, also auf `main`. Soll ein bestimmter
 Commit getaggt werden, dessen Hash anhängen:
 
 ```bash
-git tag -a v0.1.3 dd0c236 -m "v0.1.3: kurze Beschreibung der Änderungen"
+git tag -a v0.5.4 <commit> -m "v0.5.4: kurze Beschreibung der Änderungen"
 ```
 
 **4. Build beobachten:** Der Push des Tags startet den Workflow *Windows-Build*
@@ -197,15 +201,16 @@ Artifact am Workflow-Lauf.
 lokal und auf GitHub, danach neu anlegen):
 
 ```bash
-git tag -d v0.1.3
-git push origin :refs/tags/v0.1.3
+git tag -d v0.5.4
+git push origin :refs/tags/v0.5.4
 ```
 
 ### Release-Checkliste
 
 1. Version in **`version.py`** (`__version__`) **und** `pyproject.toml` erhöhen —
    beide müssen übereinstimmen; der Workflow bricht sonst beim Tag-Build ab.
-2. Committen, dann Tag `v<Version>` pushen (z. B. `git tag v0.3.0 && git push --tags`).
+2. Committen und `main` pushen, dann den Tag `v<Version>` setzen und einzeln pushen
+   (`git tag -a v0.5.4 -m "…" && git push origin v0.5.4`; Einzelheiten oben).
 3. Der Workflow baut und hängt `JohannaAssistenten-windows.zip` an das Release.
    **Den Asset-Namen und den Ordnernamen `JohannaAssistenten` im ZIP nie ändern** —
    der automatische Updater sucht genau danach.
