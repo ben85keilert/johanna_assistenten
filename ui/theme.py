@@ -36,6 +36,8 @@ WORK_WISH_MARK = "+"
 # Import-Button rechts neben den Stempeln (Dienstplan)
 IMPORT_BUTTON_W = 120
 IMPORT_BUTTON_H = 48
+# Export-Buttons (Formular, PDF) links neben dem Import, gleiche Hoehe
+EXPORT_BUTTON_W = 130
 
 # Zeilenhoehe der Tabellen (Pixel)
 ROW_HEIGHT = 32

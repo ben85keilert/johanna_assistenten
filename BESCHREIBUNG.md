@@ -159,6 +159,11 @@ geöffneter Monat erscheint zusätzlich in der Liste, solange er offen ist.
    - Die Gruppe **„Würfeln"** (Neu würfeln, Zurücksetzen, Seed,
      Deterministisch) sitzt rechts in der Steuerleiste, direkt über der
      Monats- und Ansichtswahl — so hat die Stempelzeile genug Platz.
+   - Rechts neben den Stempeln liegen die drei häufigsten Aktionen als große
+     Buttons: **„Formular <Monat>"** (Rückmeldeformular des gewählten Monats
+     erzeugen), **„Plan als PDF <Monat>"** (fertiger Plan für das Team) und
+     ganz rechts **„Import"** (Rückmeldungen einlesen). Formular und PDF tun
+     dasselbe wie die Einträge unter Datei → Exportieren.
    - **Zwei Ansichten** (umschaltbar, wird gemerkt): *Breit* (der ganze Monat in
      einer Zeile) oder *Zweigeteilt* (zweite Monatshälfte unter der ersten — man
      scrollt vertikal statt horizontal).
@@ -530,7 +535,7 @@ die übrigen Felder kommen dann weiterhin aus `team.json`.
 ### Rückmeldeformular für die Helfer (HTML)
 
 Die Helfer melden ihre Monatsdaten per E-Mail. Damit das ohne Abtippen geht,
-erzeugt **Datei → Exportieren → Rückmeldeformular (HTML)…** aus der Vorlage
+erzeugt der Button **„Formular <Monat>"** im Dienstplan (oder **Datei → Exportieren → Rückmeldeformular (HTML)…**) aus der Vorlage
 `vorlagen/rueckmeldung.html` eine Datei `rueckmeldung_JJJJ_MM.html` für den
 geöffneten Monat mit den aktuell eingetragenen Helfern und der abgefragten
 Empfänger-Adresse (wird in den Einstellungen gemerkt). Die Datei verschickt die

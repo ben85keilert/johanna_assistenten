@@ -9,7 +9,7 @@ from PySide6.QtGui import QColor, QFont
 
 from models import (
     MonthPlan, ShiftEntry, ShiftType, SHIFT_LABELS, SHIFT_NAMES, is_effective,
-    day_kind, set_day_kind, holiday_name,
+    day_kind, set_day_kind, holiday_name, month_label,
 )
 from persistence import AppSettings
 from datetime import date
@@ -74,6 +74,8 @@ class PlanTab(QWidget):
     notes_changed = Signal()
     # Import-Button (rechts neben den Stempeln) -> JohannaApp.import_feedback
     import_requested = Signal()
+    form_export_requested = Signal()   # Rueckmeldeformular des Monats
+    pdf_export_requested = Signal()    # fertiger Plan als PDF
 
     def __init__(self, settings: AppSettings, parent=None):
         super().__init__(parent)
@@ -203,6 +205,18 @@ class PlanTab(QWidget):
         self.control_bar_widget = dice_box
 
         tools_layout.addStretch()
+
+        # Die wichtigsten Exporte direkt neben dem Import: Formular zum
+        # Ausfuellen und fertiger Plan als PDF - jeweils fuer den gewaehlten
+        # Monat (Beschriftung folgt dem Monat, siehe _update_export_buttons)
+        self.form_btn = QPushButton()
+        self.form_btn.clicked.connect(self.form_export_requested.emit)
+        self.pdf_btn = QPushButton()
+        self.pdf_btn.clicked.connect(self.pdf_export_requested.emit)
+        for btn in (self.form_btn, self.pdf_btn):
+            btn.setMinimumSize(theme.EXPORT_BUTTON_W, theme.IMPORT_BUTTON_H)
+            tools_layout.addWidget(btn)
+        self._update_export_buttons()
 
         # Rueckmeldungen der Helfer einlesen - gross und ganz rechts
         self.import_btn = QPushButton("Import")
@@ -478,7 +492,21 @@ class PlanTab(QWidget):
 
     def set_plan(self, plan: MonthPlan):
         self.plan = plan
+        self._update_export_buttons()
         self.rebuild_grid()
+
+    def _update_export_buttons(self):
+        label = month_label(self.plan.year, self.plan.month) if self.plan else ""
+        self.form_btn.setText(f"Formular\n{label}".strip())
+        self.form_btn.setToolTip(
+            f"Rueckmeldeformular fuer {label} erzeugen: die Helfer tragen "
+            "darin Urlaub, Wunsch und Dienstwunsch ein und schicken es zurueck."
+        )
+        self.pdf_btn.setText(f"Plan als PDF\n{label}".strip())
+        self.pdf_btn.setToolTip(
+            f"Fertigen Dienstplan {label} als PDF speichern (fuer das Team: "
+            "nur Dienste und Rufbereitschaft, kein Urlaub/Wunsch)."
+        )
 
     def _note_text(self, day: int) -> str:
         if not self.plan:

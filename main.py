@@ -84,6 +84,8 @@ class JohannaApp:
         self.absence_tab.notes_export_requested.connect(self.export_notes)
         self.absence_tab.month_change_requested.connect(self.change_month)
         self.plan_tab.import_requested.connect(self.import_feedback)
+        self.plan_tab.form_export_requested.connect(self.export_form)
+        self.plan_tab.pdf_export_requested.connect(self.export_pdf)
         self.window.on_close_request = self.handle_close_request
 
         self.load_plan_to_ui()
