@@ -141,11 +141,19 @@ Weitere Bedingungen (z. B. Wochenend-Fairness) folgen später und werden hier er
 
 ## Bedienkonzept
 
-Drei Tabs — mit **einem gemeinsamen Monat**: Jahr und Monat werden einmal
-oben rechts in der Tab-Zeile gewählt und gelten für alle Tabs gleichzeitig
+Drei Tabs — mit **einem gemeinsamen Monat**: der Monat wird einmal
+oben rechts in der Tab-Zeile gewählt und gilt für alle Tabs gleichzeitig
 (Dienstplan, Urlaub und Notizen, „In Dienstplan … übernehmen" im Team-Tab).
 Wechselt man in einem Tab den Monat, gehen die anderen mit — so kann man
 nicht versehentlich im Oktober planen und dabei den September ansehen.
+
+Die Monatsauswahl ist **eine fortlaufende Liste** „Monat Jahr": die letzten
+3 und die nächsten 3 Monate um den heutigen Monat, über den Jahreswechsel
+hinweg (… November 2026, Dezember 2026, Januar 2027, Februar 2027 …). Das
+Fenster rückt mit dem Kalender weiter. Ältere Monate gelten als archiviert,
+weit entfernte Zukunftsmonate sind selten nötig — beide erreicht man über den
+letzten Eintrag **„Anderer Monat …"** (Monat und Jahr frei wählen). Ein so
+geöffneter Monat erscheint zusätzlich in der Liste, solange er offen ist.
 
 1. **Dienstplan-Tab**: Monatsraster (Zeile = Helfer, Spalte = Tag).
    - Die Gruppe **„Würfeln"** (Neu würfeln, Zurücksetzen, Seed,
